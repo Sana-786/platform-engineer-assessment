@@ -41,13 +41,19 @@ Secrets	                 Azure Key Vault
 Configuration	           Azure App Configuration
 
 #API Endpoints
-Method	       Endpoint	            Purpose
-GET	           /health/live	        Liveness probe
-GET	           /health/ready	      Readiness probe
-GET	           /api/work	          Retrieve work items
-POST	         /api/work	          Enqueue work item
+Method	        Endpoint	            Purpose
+GET	             /health/live	      Liveness probe
+GET	             /health/ready	      Readiness probe
+GET	             /api/work	            Retrieve work items
+POST	             /api/work	            Enqueue work item
 
-#Base URL: https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io
+
+**Note:**  
+> Accessing the base URL directly will return a blank response because no default route (`/`) is configured in the application.  
+> Please use the API and health-check endpoints listed below.
+
+**Base URL:** 
+> https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io
 
 #Application Workflow
 
@@ -203,7 +209,7 @@ Custom metrics
 ![Dashboard](./dashboard.png)
 
 #Health Checks
-Endpoint	                          Purpose
+Endpoint	                            Purpose
 /health/live	                      Process alive check (restart signal)
 /health/ready	                      Dependency validation (traffic gate)
 
@@ -230,7 +236,8 @@ curl https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainera
 curl https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/health/ready
 
 # Enqueue work
-curl -X POST curl https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/api/work \
+curl -X POST \
+  "https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/api/work" \
   -H "Content-Type: application/json" \
   -d '{"payload":"sample-task"}'
 
