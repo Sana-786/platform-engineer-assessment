@@ -8,7 +8,7 @@ trigger:
       - docker/*
 
 variables:
-  imageName: dotnet-api
+  imageName: webapplication1
   imageTag: $(Build.BuildId)
   acrLoginServer: acrdotnetdev.azurecr.io
 
@@ -29,7 +29,7 @@ stages:
     - task: UseDotNet@2
       inputs:
         packageType: sdk
-        version: '8.x'
+        version: '10.0.x'
 
     - script: |
         dotnet restore WebApplication1/WebApplication1.csproj
@@ -63,7 +63,7 @@ stages:
       displayName: Push Image
       inputs:
         command: push
-        containerRegistry: 'ACR-SERVICE-CONNECTION'
+        containerRegistry: 'acr-service-connection'
         repository: $(imageName)
         tags: |
           $(imageTag)
@@ -78,11 +78,12 @@ stages:
     steps:
     - task: AzureCLI@2
       inputs:
-        azureSubscription: 'AZURE-SERVICE-CONNECTION'
+        azureSubscription: 'subscription-connection'
         scriptType: bash
         scriptLocation: inlineScript
         inlineScript: |
           az containerapp update \
             --name aca-dotnet-api-dev \
             --resource-group rg-dotnet-dev \
-            --image acrdotnetdev.azurecr.io/dotnet-api:$(imageTag)
+            --image acrdotnetdev.azurecr.io/webapplication1:$(imageTag)
+            --revision-suffix build-$(Build.BuildId)
