@@ -242,4 +242,4 @@ curl -X POST \
   -d '{"payload":"sample-task"}'
 
 # Get work items
-curl curl https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/api/work
+curl https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/api/work
