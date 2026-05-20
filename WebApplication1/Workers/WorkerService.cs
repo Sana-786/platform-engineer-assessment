@@ -185,7 +185,7 @@ public class WorkerService : BackgroundService
     private static async Task DoWorkAsync(WorkItem item, CancellationToken ct)
     {
         // Simulates processing time
-        await Task.Delay(TimeSpan.FromMilliseconds(200), ct);
+        await Task.Delay(TimeSpan.FromSeconds(10), ct);
 
         // Simulates a real failure — e.g. DB down, external API unavailable
         // Send payload "fail" to trigger retry + dead-letter behaviour comment it when no need to test the failure scenario
