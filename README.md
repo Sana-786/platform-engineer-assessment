@@ -162,9 +162,11 @@ az containerapp replica list \
 for i in {1..100}
 do
   curl -X POST \
-    https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/api/work \
+    "https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/api/work" \
     -H "Content-Type: application/json" \
     -d "{\"payload\":\"load-test-$i\"}"
+
+  echo ""
 done
 
 #Check Queue Backlog
