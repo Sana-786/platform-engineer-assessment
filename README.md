@@ -112,15 +112,15 @@ terraform init && terraform apply
 Testing
 
 # Health checks
-curl https://https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/health/live
-curl https://https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/health/ready
+curl https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/health/live
+curl https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/health/ready
 
 # Enqueue work
-curl -X POST https://https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/api/work \
+curl -X POST curl https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/api/work \
   -H "Content-Type: application/json" \
   -d '{"payload":"sample-task"}'
 
 # Get work items
-curl https://https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/api/work
+curl curl https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io/api/work
 
 
