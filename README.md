@@ -23,7 +23,7 @@ Managed Identity is used for secure Azure authentication without storing credent
 
 
 #Architecture
-
+![WorkApi Architecture](./architecture.svg)
 
 
 #Technology Stack
