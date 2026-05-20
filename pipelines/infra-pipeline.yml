@@ -25,28 +25,42 @@ stages:
     steps:
 
     - task: TerraformInstaller@1
+      displayName: Install Terraform
       inputs:
         terraformVersion: $(TF_VERSION)
 
     - task: TerraformTaskV4@4
-      displayName: Init
+      displayName: Terraform Init
       inputs:
         provider: azurerm
         command: init
         workingDirectory: $(TF_DIR)
+
         backendServiceArm: "subscription-connection"
+
         backendAzureRmResourceGroupName: "rg-tfstate-dev"
         backendAzureRmStorageAccountName: "tfstatedotnetdev"
         backendAzureRmContainerName: "tfstate"
         backendAzureRmKey: "dev.terraform.tfstate"
 
+        commandOptions: "-reconfigure"
+
     - task: TerraformTaskV4@4
-      displayName: Plan
+      displayName: Terraform Validate
+      inputs:
+        provider: azurerm
+        command: validate
+        workingDirectory: $(TF_DIR)
+
+    - task: TerraformTaskV4@4
+      displayName: Terraform Plan
       inputs:
         provider: azurerm
         command: plan
         workingDirectory: $(TF_DIR)
+
         environmentServiceNameAzureRM: "subscription-connection"
+
         commandOptions: >
           -var="image_tag=$(IMAGE_TAG)"
 
@@ -62,28 +76,35 @@ stages:
     steps:
 
     - task: TerraformInstaller@1
+      displayName: Install Terraform
       inputs:
         terraformVersion: $(TF_VERSION)
 
     - task: TerraformTaskV4@4
-      displayName: Init
+      displayName: Terraform Init
       inputs:
         provider: azurerm
         command: init
         workingDirectory: $(TF_DIR)
+
         backendServiceArm: "subscription-connection"
+
         backendAzureRmResourceGroupName: "rg-tfstate-dev"
         backendAzureRmStorageAccountName: "tfstatedotnetdev"
         backendAzureRmContainerName: "tfstate"
         backendAzureRmKey: "dev.terraform.tfstate"
 
+        commandOptions: "-reconfigure"
+
     - task: TerraformTaskV4@4
-      displayName: Apply
+      displayName: Terraform Apply
       inputs:
         provider: azurerm
         command: apply
         workingDirectory: $(TF_DIR)
+
         environmentServiceNameAzureRM: "subscription-connection"
+
         commandOptions: >
           -auto-approve
           -var="image_tag=$(IMAGE_TAG)"
