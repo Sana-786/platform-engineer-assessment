@@ -34,7 +34,7 @@ stages:
         provider: azurerm
         command: init
         workingDirectory: $(TF_DIR)
-        backendServiceArm: "<SERVICE-CONNECTION>"
+        backendServiceArm: "subscription-connection"
         backendAzureRmResourceGroupName: "rg-tfstate-dev"
         backendAzureRmStorageAccountName: "tfstatedotnetdev"
         backendAzureRmContainerName: "tfstate"
@@ -46,7 +46,7 @@ stages:
         provider: azurerm
         command: plan
         workingDirectory: $(TF_DIR)
-        environmentServiceNameAzureRM: "<SERVICE-CONNECTION>"
+        environmentServiceNameAzureRM: "subscription-connection"
         commandOptions: >
           -var="image_tag=$(IMAGE_TAG)"
 
@@ -71,7 +71,7 @@ stages:
         provider: azurerm
         command: init
         workingDirectory: $(TF_DIR)
-        backendServiceArm: "<SERVICE-CONNECTION>"
+        backendServiceArm: "subscription-connection"
         backendAzureRmResourceGroupName: "rg-tfstate-dev"
         backendAzureRmStorageAccountName: "tfstatedotnetdev"
         backendAzureRmContainerName: "tfstate"
@@ -83,7 +83,7 @@ stages:
         provider: azurerm
         command: apply
         workingDirectory: $(TF_DIR)
-        environmentServiceNameAzureRM: "<SERVICE-CONNECTION>"
+        environmentServiceNameAzureRM: "subscription-connection"
         commandOptions: >
           -auto-approve
           -var="image_tag=$(IMAGE_TAG)"
