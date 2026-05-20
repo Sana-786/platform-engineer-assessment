@@ -2,6 +2,7 @@ trigger:
   branches:
     include:
       - main
+
   paths:
     include:
       - WebApplication1/*
@@ -9,7 +10,7 @@ trigger:
 
 variables:
   imageName: webapplication1
-  imageTag: $(Build.BuildId)
+  imageTag: v$(Build.BuildId)
   acrLoginServer: acrdotnetdev.azurecr.io
 
 pool:
@@ -23,6 +24,7 @@ stages:
 - stage: Build
   jobs:
   - job: build
+
     steps:
     - checkout: self
 
@@ -45,26 +47,22 @@ stages:
 # =====================
 - stage: Docker
   dependsOn: Build
+
   jobs:
   - job: docker
+
     steps:
     - checkout: self
 
     - task: Docker@2
-      displayName: Build Image
-      inputs:
-        command: build
-        repository: $(imageName)
-        dockerfile: docker/Dockerfile
-        tags: |
-          $(imageTag)
+      displayName: Build and Push Image
 
-    - task: Docker@2
-      displayName: Push Image
       inputs:
-        command: push
+        command: buildAndPush
         containerRegistry: 'acr-service-connection'
         repository: $(imageName)
+        dockerfile: docker/Dockerfile
+        buildContext: .
         tags: |
           $(imageTag)
 
@@ -73,17 +71,21 @@ stages:
 # =====================
 - stage: Deploy
   dependsOn: Docker
+
   jobs:
   - job: deploy
+
     steps:
     - task: AzureCLI@2
+
       inputs:
         azureSubscription: 'subscription-connection'
         scriptType: bash
         scriptLocation: inlineScript
+
         inlineScript: |
           az containerapp update \
             --name aca-dotnet-api-dev \
             --resource-group rg-dotnet-dev \
-            --image acrdotnetdev.azurecr.io/webapplication1:$(imageTag)
-            --revision-suffix build-$(Build.BuildId)
+            --image $(acrLoginServer)/$(imageName):$(imageTag) \
+            --revision-suffix $(Build.BuildId)
