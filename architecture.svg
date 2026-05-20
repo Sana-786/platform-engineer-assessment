@@ -1,0 +1,152 @@
+<svg width="100%" viewBox="0 0 680 860" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>WorkApi Azure Architecture</title>
+  <desc>End-to-end architecture showing Azure DevOps CI/CD, ACR, Container Apps, Service Bus, App Config, Key Vault, App Insights, and Terraform IaC.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#73726c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #3d3d3a; }
+      .th  { font-size: 14px; font-weight: 600; }
+      .ts  { font-size: 12px; fill: #5f5e5a; }
+      .arr { stroke: #73726c; stroke-width: 1.2; fill: none; }
+      .box-blue   { fill: #e6f1fb; stroke: #185fa5; stroke-width: 0.5; }
+      .box-teal   { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 0.5; }
+      .box-purple { fill: #eeedfe; stroke: #534ab7; stroke-width: 0.5; }
+      .box-amber  { fill: #faeeda; stroke: #854f0b; stroke-width: 0.5; }
+      .box-coral  { fill: #faece7; stroke: #993c1d; stroke-width: 0.5; }
+      .box-gray   { fill: #f1efe8; stroke: #5f5e5a; stroke-width: 0.5; }
+      .box-dash   { fill: none; stroke: #b4b2a9; stroke-width: 0.5; stroke-dasharray: 5 3; }
+      .lbl        { font-size: 11px; fill: #888780; }
+    </style>
+  </defs>
+
+  <!-- CI/CD Lane -->
+  <rect x="20" y="16" width="640" height="76" rx="10" class="box-dash"/>
+  <text class="lbl" x="32" y="32">CI/CD — Azure DevOps</text>
+  <rect x="36"  y="38" width="90"  height="40" rx="6" class="box-gray"/>
+  <text class="th" x="81"  y="54"  text-anchor="middle" dominant-baseline="central">Code repo</text>
+  <text class="ts" x="81"  y="68"  text-anchor="middle" dominant-baseline="central">git push</text>
+  <line x1="126" y1="58" x2="152" y2="58" class="arr" marker-end="url(#arrow)"/>
+  <rect x="154" y="38" width="104" height="40" rx="6" class="box-purple"/>
+  <text class="th" x="206" y="54"  text-anchor="middle" dominant-baseline="central">Build stage</text>
+  <text class="ts" x="206" y="68"  text-anchor="middle" dominant-baseline="central">dotnet · docker build</text>
+  <line x1="258" y1="58" x2="284" y2="58" class="arr" marker-end="url(#arrow)"/>
+  <rect x="286" y="38" width="90"  height="40" rx="6" class="box-teal"/>
+  <text class="th" x="331" y="54"  text-anchor="middle" dominant-baseline="central">ACR</text>
+  <text class="ts" x="331" y="68"  text-anchor="middle" dominant-baseline="central">docker push</text>
+  <line x1="376" y1="58" x2="402" y2="58" class="arr" marker-end="url(#arrow)"/>
+  <rect x="404" y="38" width="110" height="40" rx="6" class="box-purple"/>
+  <text class="th" x="459" y="54"  text-anchor="middle" dominant-baseline="central">Deploy stage</text>
+  <text class="ts" x="459" y="68"  text-anchor="middle" dominant-baseline="central">terraform · aca update</text>
+  <line x1="514" y1="58" x2="540" y2="58" class="arr" marker-end="url(#arrow)"/>
+  <rect x="542" y="38" width="104" height="40" rx="6" class="box-amber"/>
+  <text class="th" x="594" y="54"  text-anchor="middle" dominant-baseline="central">Approval gate</text>
+  <text class="ts" x="594" y="68"  text-anchor="middle" dominant-baseline="central">prod only</text>
+  <path d="M459 78 L459 118" class="arr" marker-end="url(#arrow)"/>
+  <text class="ts" x="464" y="100">deploy</text>
+
+  <!-- ACA environment -->
+  <rect x="20" y="120" width="640" height="280" rx="12" class="box-dash"/>
+  <text class="lbl" x="32" y="137">Azure Container Apps environment</text>
+  <rect x="40"  y="148" width="480" height="232" rx="10" style="fill:none;stroke:#b4b2a9;stroke-width:0.5;stroke-dasharray:3 2"/>
+  <text class="lbl" x="52" y="163">WebApplication1 — port 8080 · HTTPS ingress</text>
+  <rect x="56"  y="172" width="190" height="96"  rx="8" class="box-blue"/>
+  <text class="th" x="151" y="192" text-anchor="middle" dominant-baseline="central">WorkController</text>
+  <text class="ts" x="151" y="210" text-anchor="middle" dominant-baseline="central">GET  /health/live → 200</text>
+  <text class="ts" x="151" y="226" text-anchor="middle" dominant-baseline="central">GET  /health/ready → 200</text>
+  <text class="ts" x="151" y="242" text-anchor="middle" dominant-baseline="central">POST /api/work → 202</text>
+  <text class="ts" x="151" y="258" text-anchor="middle" dominant-baseline="central">GET  /api/work → 200</text>
+  <rect x="268" y="172" width="232" height="96"  rx="8" class="box-blue"/>
+  <text class="th" x="384" y="192" text-anchor="middle" dominant-baseline="central">WorkerService</text>
+  <text class="ts" x="384" y="210" text-anchor="middle" dominant-baseline="central">BackgroundService</text>
+  <text class="ts" x="384" y="226" text-anchor="middle" dominant-baseline="central">receive · process</text>
+  <text class="ts" x="384" y="242" text-anchor="middle" dominant-baseline="central">retry 3× · dead-letter</text>
+  <text class="ts" x="384" y="258" text-anchor="middle" dominant-baseline="central">App Insights telemetry</text>
+  <rect x="56"  y="284" width="444" height="76"  rx="6" style="fill:none;stroke:#b4b2a9;stroke-width:0.5"/>
+  <text class="lbl" x="68"  y="300">Work item status flow</text>
+  <rect x="68"  y="308" width="72"  height="28" rx="4" class="box-gray"/>
+  <text class="ts" x="104" y="322" text-anchor="middle" dominant-baseline="central">0 Queued</text>
+  <line x1="140" y1="322" x2="156" y2="322" class="arr" marker-end="url(#arrow)"/>
+  <rect x="158" y="308" width="84"  height="28" rx="4" class="box-amber"/>
+  <text class="ts" x="200" y="322" text-anchor="middle" dominant-baseline="central">1 Processing</text>
+  <line x1="242" y1="322" x2="258" y2="322" class="arr" marker-end="url(#arrow)"/>
+  <rect x="260" y="308" width="84"  height="28" rx="4" class="box-teal"/>
+  <text class="ts" x="302" y="322" text-anchor="middle" dominant-baseline="central">2 Completed</text>
+  <line x1="344" y1="322" x2="358" y2="322" class="arr" marker-end="url(#arrow)"/>
+  <rect x="360" y="308" width="66"  height="28" rx="4" class="box-coral"/>
+  <text class="ts" x="393" y="322" text-anchor="middle" dominant-baseline="central">3 Failed</text>
+  <path d="M426 322 L460 322 L460 346 L140 346 L140 336" class="arr" style="stroke-dasharray:3 2" marker-end="url(#arrow)"/>
+  <text class="ts" x="464" y="326">dead-letter</text>
+  <path d="M594 78 L620 78 L620 220 L544 220" class="arr" style="stroke-dasharray:4 2" marker-end="url(#arrow)"/>
+  <text class="lbl" x="622" y="148">pull</text>
+  <text class="lbl" x="622" y="162">image</text>
+
+  <!-- Service Bus -->
+  <rect x="20"  y="420" width="400" height="104" rx="12" class="box-dash"/>
+  <text class="lbl" x="32" y="437">Azure Service Bus</text>
+  <rect x="36"  y="446" width="148" height="60"  rx="8" class="box-teal"/>
+  <text class="th" x="110" y="466" text-anchor="middle" dominant-baseline="central">work-queue</text>
+  <text class="ts" x="110" y="484" text-anchor="middle" dominant-baseline="central">active messages</text>
+  <text class="ts" x="110" y="498" text-anchor="middle" dominant-baseline="central">max delivery: 3</text>
+  <rect x="204" y="446" width="196" height="60"  rx="8" class="box-coral"/>
+  <text class="th" x="302" y="466" text-anchor="middle" dominant-baseline="central">dead-letter queue</text>
+  <text class="ts" x="302" y="484" text-anchor="middle" dominant-baseline="central">failed after 3 retries</text>
+  <text class="ts" x="302" y="498" text-anchor="middle" dominant-baseline="central">manual investigation</text>
+  <path d="M151 268 L151 380 L80 380 L80 444"   class="arr" marker-end="url(#arrow)"/>
+  <text class="ts" x="84" y="374">enqueue</text>
+  <path d="M184 444 L184 380 L350 380 L350 268" class="arr" marker-end="url(#arrow)"/>
+  <text class="ts" x="356" y="374">dequeue</text>
+  <line x1="184" y1="476" x2="202" y2="476" class="arr" style="stroke-dasharray:3 2" marker-end="url(#arrow)"/>
+
+  <!-- Security / Config layer -->
+  <rect x="20"  y="546" width="640" height="184" rx="12" class="box-dash"/>
+  <text class="lbl" x="32" y="563">Security and configuration — Managed Identity (no passwords anywhere)</text>
+  <rect x="36"  y="572" width="180" height="60"  rx="8" class="box-purple"/>
+  <text class="th" x="126" y="594" text-anchor="middle" dominant-baseline="central">User Assigned</text>
+  <text class="th" x="126" y="610" text-anchor="middle" dominant-baseline="central">Managed Identity</text>
+  <text class="ts" x="126" y="626" text-anchor="middle" dominant-baseline="central">ca-workapi-*-identity</text>
+  <rect x="36"  y="652" width="180" height="64"  rx="8" class="box-blue"/>
+  <text class="th" x="126" y="672" text-anchor="middle" dominant-baseline="central">App Configuration</text>
+  <text class="ts" x="126" y="688" text-anchor="middle" dominant-baseline="central">all env vars · KV refs</text>
+  <text class="ts" x="126" y="704" text-anchor="middle" dominant-baseline="central">refresh every 30 s</text>
+  <line x1="126" y1="632" x2="126" y2="650" class="arr" marker-end="url(#arrow)"/>
+  <rect x="240" y="572" width="180" height="60"  rx="8" class="box-amber"/>
+  <text class="th" x="330" y="594" text-anchor="middle" dominant-baseline="central">Azure Key Vault</text>
+  <text class="ts" x="330" y="610" text-anchor="middle" dominant-baseline="central">SB connection string</text>
+  <text class="ts" x="330" y="626" text-anchor="middle" dominant-baseline="central">AI connection string</text>
+  <line x1="216" y1="600" x2="238" y2="600" class="arr" marker-end="url(#arrow)"/>
+  <rect x="444" y="572" width="196" height="144" rx="8" class="box-coral"/>
+  <text class="th" x="542" y="594" text-anchor="middle" dominant-baseline="central">Application Insights</text>
+  <text class="ts" x="542" y="612" text-anchor="middle" dominant-baseline="central">WorkItem.Enqueued</text>
+  <text class="ts" x="542" y="628" text-anchor="middle" dominant-baseline="central">WorkItem.Completed</text>
+  <text class="ts" x="542" y="644" text-anchor="middle" dominant-baseline="central">WorkItem.DeadLettered</text>
+  <text class="ts" x="542" y="660" text-anchor="middle" dominant-baseline="central">exceptions · metrics</text>
+  <text class="ts" x="542" y="676" text-anchor="middle" dominant-baseline="central">HTTP requests · traces</text>
+  <text class="ts" x="542" y="692" text-anchor="middle" dominant-baseline="central">Azure Monitor alerts</text>
+  <text class="ts" x="542" y="708" text-anchor="middle" dominant-baseline="central">live dashboard</text>
+  <line x1="420" y1="600" x2="442" y2="600" class="arr" marker-end="url(#arrow)"/>
+  <path d="M330 632 L330 670 L240 670 L240 716" class="arr" style="stroke-dasharray:3 2" marker-end="url(#arrow)"/>
+  <rect x="240" y="652" width="180" height="64"  rx="8" class="box-amber"/>
+  <text class="th" x="330" y="672" text-anchor="middle" dominant-baseline="central">KV references</text>
+  <text class="ts" x="330" y="688" text-anchor="middle" dominant-baseline="central">stored as pointers</text>
+  <text class="ts" x="330" y="704" text-anchor="middle" dominant-baseline="central">resolved via MI</text>
+  <path d="M200 340 L200 560 L126 560 L126 650" class="arr" style="stroke:#b4b2a9;stroke-dasharray:3 2;stroke-width:0.5" marker-end="url(#arrow)"/>
+  <text class="ts" x="204" y="508" style="fill:#b4b2a9">reads config</text>
+  <path d="M520 340 L520 410 L600 410 L600 570" class="arr" style="stroke:#D85A30;stroke-dasharray:3 2;stroke-width:0.8" marker-end="url(#arrow)"/>
+  <text class="ts" x="604" y="456" style="fill:#D85A30">telemetry</text>
+
+  <!-- Terraform footer -->
+  <rect x="20"  y="750" width="640" height="60"  rx="10" class="box-dash"/>
+  <text class="lbl" x="32" y="768">Terraform IaC — provisions all resources above</text>
+  <rect x="36"  y="778" width="120" height="24" rx="4" class="box-gray"/>
+  <text class="ts" x="96"  y="790" text-anchor="middle" dominant-baseline="central">environments/dev</text>
+  <rect x="172" y="778" width="124" height="24" rx="4" class="box-gray"/>
+  <text class="ts" x="234" y="790" text-anchor="middle" dominant-baseline="central">environments/prod</text>
+  <rect x="312" y="778" width="104" height="24" rx="4" class="box-purple"/>
+  <text class="ts" x="364" y="790" text-anchor="middle" dominant-baseline="central" style="fill:#534ab7">modules/ (7)</text>
+  <rect x="432" y="778" width="112" height="24" rx="4" class="box-teal"/>
+  <text class="ts" x="488" y="790" text-anchor="middle" dominant-baseline="central" style="fill:#0f6e56">remote state (ABS)</text>
+  <rect x="560" y="778" width="88"  height="24" rx="4" class="box-amber"/>
+  <text class="ts" x="604" y="790" text-anchor="middle" dominant-baseline="central" style="fill:#854f0b">scripts/</text>
+</svg>
