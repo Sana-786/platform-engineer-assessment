@@ -1,4 +1,5 @@
 resource "azurerm_container_app" "app" {
+
   name                         = var.name
   resource_group_name          = var.resource_group_name
   container_app_environment_id = var.environment_id
@@ -15,6 +16,12 @@ resource "azurerm_container_app" "app" {
     identity = var.identity_id
   }
 
+  # Secret used for KEDA Service Bus autoscaling
+  secret {
+    name  = "servicebus-connection"
+    value = var.servicebus_connection_string
+  }
+
   ingress {
     external_enabled = true
     target_port      = 8080
@@ -27,10 +34,31 @@ resource "azurerm_container_app" "app" {
 
   template {
 
+    # =====================================
+    # Queue-based autoscaling using KEDA
+    # =====================================
+
     min_replicas = 1
     max_replicas = 5
 
+    custom_scale_rule {
+      name             = "servicebus-queue-scale"
+      custom_rule_type = "azure-servicebus"
+
+      metadata = {
+        queueName    = var.servicebus_queue_name
+        namespace    = var.servicebus_namespace
+        messageCount = "5"
+      }
+
+      authentication {
+        secret_name       = "servicebus-connection"
+        trigger_parameter = "connection"
+      }
+    }
+
     container {
+
       name   = "api"
       image  = var.image
       cpu    = 0.5

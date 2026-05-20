@@ -122,6 +122,10 @@ module "container_app" {
 
   appconfig_endpoint = module.appconfig.endpoint
 
+  servicebus_queue_name        = module.servicebus.queue_name
+  servicebus_namespace         = module.servicebus.namespace_name
+  servicebus_connection_string = module.servicebus.primary_connection_string
+
   depends_on = [
     module.rbac
   ]

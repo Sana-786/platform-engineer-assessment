@@ -41,3 +41,20 @@ variable "appconfig_endpoint" {
 variable "user_assigned_identity_client_id" {
   type = string
 }
+
+# =========================
+# Service Bus Scaling
+# =========================
+
+variable "servicebus_queue_name" {
+  type = string
+}
+
+variable "servicebus_namespace" {
+  type = string
+}
+
+variable "servicebus_connection_string" {
+  type      = string
+  sensitive = true
+}
