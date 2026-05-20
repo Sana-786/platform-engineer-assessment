@@ -1,10 +1,10 @@
-Cloud-Native Platform Engineering Assessment
+#Cloud-Native Platform Engineering Assessment
 
-Overview
+#Overview
 
 This project demonstrates a cloud-native platform engineering solution built on Microsoft Azure using modern DevOps, SRE, Infrastructure as Code (IaC), and observability practices.
 
-Features
+#Features
 
 - ASP.NET Core Web API with Azure Service Bus messaging
 - Background worker processing with queue-based autoscaling (KEDA)
@@ -17,11 +17,11 @@ Features
 - Health monitoring and resiliency mechanisms
 
 
-Architecture
+#Architecture
 
 
 
-Technology Stack
+#Technology Stack
 Component	               Technology
 API Framework	           ASP.NET Core
 Messaging	               Azure Service Bus
@@ -34,16 +34,16 @@ Monitoring	             Application Insights
 Secrets	                 Azure Key Vault
 Configuration	           Azure App Configuration
 
-API Endpoints
+#API Endpoints
 Method	       Endpoint	            Purpose
 GET	           /health/live	        Liveness probe
 GET	           /health/ready	      Readiness probe
 GET	           /api/work	          Retrieve work items
 POST	         /api/work	          Enqueue work item
 
-Base URL: https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io
+#Base URL: https://aca-dotnet-api-dev.wittyfield-aac85782.centralindia.azurecontainerapps.io
 
-Infrastructure (Terraform)
+#Infrastructure (Terraform)
 terraform/
 ├── backend/
 ├── environments/
@@ -60,7 +60,7 @@ terraform/
     ├── resource-group/
     └── servicebus/
 
-CI/CD Pipelines
+#CI/CD Pipelines
 
 Infrastructure Pipeline (pipelines/infra-pipeline.yml)
 
@@ -76,24 +76,24 @@ Max replicas: 5
 Queue threshold: 5 messages
 Cooldown: 300 seconds
 
-Security
+#Security
 Managed Identity for Azure authentication (no hardcoded credentials)
 Key Vault for secrets (connection strings, sensitive config)
 App Configuration for centralized settings
 
-Observability
+#Observability
 Structured logging
 Request/dependency monitoring
 Exception tracking
 Distributed tracing
 Custom metrics
 
-Health Checks
+#Health Checks
 Endpoint	                          Purpose
 /health/live	                      Process alive check (restart signal)
 /health/ready	                      Dependency validation (traffic gate)
 
-Quick Start
+#Quick Start
 
 # Clone
 git clone <repository-url>
