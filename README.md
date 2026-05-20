@@ -198,6 +198,7 @@ Request/dependency monitoring
 Exception tracking
 Distributed tracing
 Custom metrics
+![Dashboard](./dashboard.png)
 
 #Health Checks
 Endpoint	                          Purpose
