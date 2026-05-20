@@ -59,7 +59,7 @@ stages:
 
       inputs:
         command: buildAndPush
-        containerRegistry: 'acr-service-connection'
+        containerRegistry: 'acr-service-connection-new'
         repository: $(imageName)
         dockerfile: docker/Dockerfile
         buildContext: .
