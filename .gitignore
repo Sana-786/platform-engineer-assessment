@@ -1,0 +1,19 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Terraform variable files
+*.tfvars
+*.tfvars.json
+
+# .NET
+bin/
+obj/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
